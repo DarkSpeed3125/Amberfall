@@ -54,7 +54,7 @@ export default function Temple() {
         ? "Sad"
         : expression;
 
-    return `/characters/${folder}/${folder}-${correctedExpression}.png`;
+    return `/Characters/${folder}/${folder}-${correctedExpression}.png`;
   };
 
   // ==========================================

@@ -130,7 +130,7 @@ export default function Ruins() {
     const folder =
       name === "protagonist" ? "Protagonist" : "Midknight";
 
-    return `/characters/${folder}/${folder}-${expression}.png`;
+    return `/Characters/${folder}/${folder}-${expression}.png`;
   };
 
   const characterImage = getCharacterImage();

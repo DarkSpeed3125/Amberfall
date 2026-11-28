@@ -125,11 +125,11 @@ export default function Garden() {
     const { name, expression } = currentDialogue.character;
 
     if (name === "protagonist") {
-      return `/characters/Protagonist/Protagonist-${expression}.png`;
+      return `/Characters/Protagonist/Protagonist-${expression}.png`;
     }
 
     if (name === "midknight") {
-      return `/characters/Midknight/Midknight-${expression}.png`;
+      return `/Characters/Midknight/Midknight-${expression}.png`;
     }
 
     return null;

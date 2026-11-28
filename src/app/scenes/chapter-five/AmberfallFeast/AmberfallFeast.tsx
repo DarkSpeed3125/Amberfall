@@ -55,7 +55,7 @@ export default function AmberfallFeast() {
         ? "Neutral"
         : expression;
 
-    return `/characters/${folder}/${folder}-${correctedExpression}.png`;
+    return `/Characters/${folder}/${folder}-${correctedExpression}.png`;
   };
 
   // ==========================================

@@ -124,15 +124,15 @@ export default function GreatMountain() {
     const { name, expression } = currentDialogue.character;
 
     if (name === "protagonist") {
-      return `/characters/Protagonist/Protagonist-${expression}.png`;
+      return `/Characters/Protagonist/Protagonist-${expression}.png`;
     }
 
     if (name === "cat-midknight") {
-      return `/characters/Midknight/Cat-Midknight-${expression}.png`;
+      return `/Characters/Midknight/Cat-Midknight-${expression}.png`;
     }
 
     if (name === "midknight") {
-      return `/characters/Midknight/Midknight-${expression}.png`;
+      return `/Characters/Midknight/Midknight-${expression}.png`;
     }
 
     return null;

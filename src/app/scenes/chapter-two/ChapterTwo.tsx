@@ -133,8 +133,8 @@ export default function ChapterTwo() {
     currentDialogue.character?.expression ?? "Neutral";
 
   const characterPaths: Record<string, string> = {
-    protagonist: `/characters/Protagonist/Protagonist-${characterExpression}.png`,
-    midknight: `/characters/Midknight/Midknight-${characterExpression}.png`,
+    protagonist: `/Characters/Protagonist/Protagonist-${characterExpression}.png`,
+    midknight: `/Characters/Midknight/Midknight-${characterExpression}.png`,
   };
 
   const characterPath = characterName

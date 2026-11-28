@@ -113,7 +113,7 @@ export default function ChapterOne() {
       {showCharacter && !chapterComplete && (
         <div className="chapter-character">
           <img
-            src={`/characters/Protagonist/Protagonist-${characterExpression}.png`}
+            src={`/Characters/Protagonist/Protagonist-${characterExpression}.png`}
             alt="Protagonist"
           />
         </div>
