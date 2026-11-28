@@ -1,0 +1,325 @@
+
+/* ==========================================
+   RUINS — MAIN SCENE
+========================================== */
+
+.ruins-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #100d1c;
+  color: #f5e9d2;
+}
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+.ruins-background {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.015);
+}
+
+.ruins-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(13, 9, 25, 0.28) 0%,
+      transparent 30%,
+      rgba(15, 9, 26, 0.12) 55%,
+      rgba(10, 7, 18, 0.78) 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(10, 6, 19, 0.55) 100%
+    );
+}
+
+/* ==========================================
+   CHARACTERS
+========================================== */
+
+.ruins-character {
+  position: absolute;
+  bottom: 0;
+  height: 79%;
+  max-width: 48%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+  animation: ruins-character-enter 0.75s ease-out both;
+}
+
+.ruins-character.protagonist {
+  left: 30%;
+  transform: translateX(-50%);
+}
+
+.ruins-character.midknight {
+  left: 70%;
+  transform: translateX(-50%);
+}
+
+@keyframes ruins-character-enter {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ==========================================
+   MUSIC TOGGLE
+========================================== */
+
+.ruins-music-toggle {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  z-index: 15;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(220, 183, 116, 0.7);
+  border-radius: 50%;
+  background: rgba(26, 17, 43, 0.8);
+  color: #e9cb8c;
+  font-size: 1.3rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ruins-music-toggle:hover {
+  background: rgba(91, 55, 125, 0.9);
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(180, 119, 240, 0.3);
+}
+
+/* ==========================================
+   ROLL OVERLAY
+========================================== */
+
+.ruins-roll {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(12, 8, 22, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================
+   CHAPTER COMPLETION
+========================================== */
+
+.ruins-complete {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(77, 48, 111, 0.9) 0%,
+      rgba(28, 17, 43, 0.96) 70%
+    );
+  animation: ruins-complete-appear 0.9s ease both;
+}
+
+.ruins-complete > p:first-child {
+  margin-bottom: 12px;
+  color: #c9a9e9;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.ruins-complete h1 {
+  margin: 0 0 20px;
+  color: #e9ca85;
+  font-family: Georgia, serif;
+  font-size: clamp(2.3rem, 6vw, 3.8rem);
+  font-weight: normal;
+  letter-spacing: 0.07em;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+}
+
+.ruins-complete > p {
+  max-width: 620px;
+  margin: 8px 0;
+  color: #e8ddef;
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.8;
+}
+
+.ruins-next-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 32px;
+  padding: 14px 36px;
+  border: 1px solid #dfbd78;
+  border-radius: 5px;
+  background: linear-gradient(
+    135deg,
+    #79569c,
+    #422d61
+  );
+  color: #fff0d1;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.ruins-next-button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(
+    135deg,
+    #9971bd,
+    #5a3d7b
+  );
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes ruins-complete-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 992px) {
+  .ruins-character {
+    height: 70%;
+    max-width: 53%;
+  }
+
+  .ruins-character.protagonist {
+    left: 28%;
+  }
+
+  .ruins-character.midknight {
+    left: 72%;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .ruins-background {
+    background-position: center;
+  }
+
+  .ruins-character {
+    height: 55%;
+    max-width: 65%;
+  }
+
+  .ruins-character.protagonist {
+    left: 23%;
+  }
+
+  .ruins-character.midknight {
+    left: 77%;
+  }
+
+  .ruins-music-toggle {
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .ruins-complete {
+    padding: 24px 18px;
+  }
+
+  .ruins-next-button {
+    padding: 12px 26px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ruins-character {
+    height: 48%;
+    max-width: 72%;
+  }
+
+  .ruins-character.protagonist {
+    left: 20%;
+  }
+
+  .ruins-character.midknight {
+    left: 80%;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ruins-character,
+  .ruins-complete {
+    animation: none;
+  }
+
+  .ruins-music-toggle,
+  .ruins-next-button {
+    transition: none;
+  }
+}

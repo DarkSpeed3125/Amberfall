@@ -1,0 +1,110 @@
+
+.goddess-ending {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 24px;
+  color: #e9e4d4;
+  background:
+    radial-gradient(ellipse at center, rgba(91, 116, 55, 0.25), transparent 65%),
+    linear-gradient(145deg, #10150d, #292d1c, #11150e);
+}
+
+.goddess-content {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+}
+
+.goddess-label {
+  color: #c4bd83;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.goddess-content h1 {
+  margin: 35px 0;
+  color: #e8d18a;
+  font-size: clamp(34px, 5vw, 54px);
+  text-shadow: 0 0 25px rgba(207, 174, 91, 0.3);
+}
+
+.goddess-content > p {
+  max-width: 720px;
+  margin: 24px auto;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.goddess-content h2 {
+  margin: 42px 0;
+  color: #e8d18a;
+  font-size: 26px;
+  font-style: italic;
+}
+
+.goddess-illustration {
+  width: 100%;
+  max-width: 650px;
+  margin: 2rem auto;
+}
+
+.goddess-illustration img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(161, 145, 74, 0.25);
+}
+
+.goddess-achievement {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(350px, 90%);
+  margin: 40px auto;
+  padding: 24px;
+  border: 1px solid #9b8953;
+  background: rgba(25, 29, 17, 0.85);
+}
+
+.goddess-achievement span {
+  color: #c4bd83;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.goddess-achievement strong {
+  font-size: 20px;
+  color: #f1e5b7;
+}
+
+.goddess-return {
+  padding: 14px 38px;
+  border: 1px solid #c5a75e;
+  background: #454326;
+  color: #fff1c9;
+  font-family: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.goddess-return:hover {
+  background: #68613a;
+  box-shadow: 0 0 20px rgba(205, 174, 95, 0.35);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .goddess-ending {
+    padding: 45px 18px;
+  }
+
+  .goddess-content > p {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,37 @@
+
+.dialogue-choices {
+  position: absolute;
+  bottom: 190px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+
+  width: min(90%, 650px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dialogue-choice {
+  padding: 16px 22px;
+
+  border: 1px solid rgba(218, 184, 112, 0.75);
+  border-radius: 8px;
+
+  background: rgba(23, 13, 39, 0.95);
+  color: #f3dfb4;
+
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: left;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.dialogue-choice:hover {
+  background: rgba(91, 52, 133, 0.95);
+  border-color: #e8c778;
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(172, 113, 255, 0.3);
+}

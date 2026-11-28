@@ -1,0 +1,102 @@
+.scene-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: #080706;
+  opacity: 0;
+  pointer-events: all;
+  transition-property: opacity;
+  transition-timing-function: ease-in-out;
+}
+
+.scene-transition--cover {
+  opacity: 1;
+}
+
+.scene-transition--reveal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.transition-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(139, 91, 39, 0.13),
+    transparent 70%
+  );
+}
+
+.transition-leaves {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.transition-leaves span {
+  position: absolute;
+  top: -10%;
+  left: var(--leaf-left, 50%);
+  font-size: clamp(18px, 3vw, 34px);
+  opacity: 0;
+  animation: transition-leaf-fall 2.2s ease-in-out infinite;
+}
+
+.transition-leaves span:nth-child(1) {
+  --leaf-left: 12%;
+  animation-delay: 0s;
+}
+
+.transition-leaves span:nth-child(2) {
+  --leaf-left: 28%;
+  animation-delay: 0.3s;
+}
+
+.transition-leaves span:nth-child(3) {
+  --leaf-left: 47%;
+  animation-delay: 0.6s;
+}
+
+.transition-leaves span:nth-child(4) {
+  --leaf-left: 65%;
+  animation-delay: 0.2s;
+}
+
+.transition-leaves span:nth-child(5) {
+  --leaf-left: 79%;
+  animation-delay: 0.8s;
+}
+
+.transition-leaves span:nth-child(6) {
+  --leaf-left: 92%;
+  animation-delay: 0.5s;
+}
+
+@keyframes transition-leaf-fall {
+  0% {
+    transform: translateY(-5vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.8;
+  }
+
+  80% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-leaves span {
+    animation: none;
+    display: none;
+  }
+}

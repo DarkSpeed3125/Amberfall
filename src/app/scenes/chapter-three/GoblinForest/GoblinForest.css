@@ -1,0 +1,305 @@
+
+/* ==========================================
+   MAIN CHAPTER CONTAINER
+========================================== */
+
+.goblin-forest {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #101b16;
+  color: #f5e8c5;
+}
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+.goblin-forest .chapter-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease;
+}
+
+/* ==========================================
+   ATMOSPHERIC OVERLAY
+========================================== */
+
+.goblin-forest .chapter-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(8, 17, 12, 0.18),
+      transparent 30%,
+      transparent 55%,
+      rgba(8, 12, 10, 0.72)
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(5, 12, 8, 0.65) 100%
+    );
+}
+
+/* ==========================================
+   CHARACTER DISPLAY
+========================================== */
+
+.goblin-forest .chapter-character {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 78%;
+  max-width: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+  animation: forestCharacterRise 0.5s ease-out both;
+}
+
+.goblin-forest .chapter-character img {
+  display: block;
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.55));
+}
+
+/* Protagonist */
+.goblin-forest .chapter-character.protagonist {
+  left: 32%;
+}
+
+/* Midknight */
+.goblin-forest .chapter-character.midknight {
+  left: 68%;
+}
+
+/* Character entrance */
+@keyframes forestCharacterRise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ==========================================
+   MUSIC TOGGLE
+========================================== */
+
+.goblin-forest .chapter-music-toggle {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(231, 189, 104, 0.6);
+  border-radius: 50%;
+  background: rgba(18, 30, 22, 0.85);
+  color: #f5d68b;
+  font-size: 1.4rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: 0.25s ease;
+}
+
+.goblin-forest .chapter-music-toggle:hover {
+  background: rgba(65, 91, 62, 0.9);
+  box-shadow: 0 0 18px rgba(231, 189, 104, 0.3);
+  transform: scale(1.08);
+}
+
+/* ==========================================
+   DIALOGUE
+========================================== */
+
+.goblin-forest .dialogue-box {
+  z-index: 5;
+}
+
+/* ==========================================
+   CHOICES
+========================================== */
+
+.goblin-forest .dialogue-choices {
+  position: absolute;
+  z-index: 12;
+
+  bottom: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(90%, 520px);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ==========================================
+   D20 / COIN FLIP
+========================================== */
+
+.chapter-three-roll {
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90%, 480px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================
+   CHAPTER COMPLETION
+========================================== */
+
+.goblin-forest .chapter-complete {
+  position: relative;
+  z-index: 9;
+  width: min(90%, 650px);
+  padding: 55px 45px;
+  text-align: center;
+  background: rgba(15, 27, 20, 0.94);
+  border: 1px solid rgba(231, 189, 104, 0.55);
+  border-radius: 18px;
+  box-shadow:
+    0 0 35px rgba(0, 0, 0, 0.55),
+    inset 0 0 30px rgba(94, 130, 76, 0.12);
+  animation: forestCompletionReveal 0.8s ease-out both;
+}
+
+.goblin-forest .chapter-complete-label {
+  margin-bottom: 14px;
+  color: #c5a66b;
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.goblin-forest .chapter-complete h1 {
+  margin: 0 0 20px;
+  color: #f5d68b;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  text-shadow: 0 0 18px rgba(231, 189, 104, 0.25);
+}
+
+.goblin-forest .chapter-complete > p:not(.chapter-complete-label) {
+  margin: 0 auto 30px;
+  max-width: 480px;
+  color: #d7d2c5;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.goblin-forest .chapter-next-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 28px;
+  border: 1px solid #e7bd68;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #405d3c, #203627);
+  color: #f5d68b;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.goblin-forest .chapter-next-button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #587a4d, #2c4934);
+  box-shadow: 0 0 20px rgba(113, 160, 94, 0.3);
+}
+
+.goblin-forest .chapter-next-button span {
+  font-size: 1.2rem;
+}
+
+/* Completion entrance */
+@keyframes forestCompletionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .goblin-forest .chapter-character {
+    height: 65%;
+    max-width: 100%;
+  }
+
+  .goblin-forest .chapter-character.protagonist {
+    left: 27%;
+  }
+
+  .goblin-forest .chapter-character.midknight {
+    left: 73%;
+  }
+
+  .goblin-forest .chapter-music-toggle {
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .chapter-three-roll {
+    width: 100%;
+  }
+
+  .goblin-forest .chapter-complete {
+    padding: 38px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .goblin-forest .chapter-character {
+    height: 55%;
+  }
+
+  .goblin-forest .chapter-complete h1 {
+    font-size: 2rem;
+  }
+
+  .goblin-forest .chapter-complete > p:not(.chapter-complete-label) {
+    font-size: 0.95rem;
+  }
+}

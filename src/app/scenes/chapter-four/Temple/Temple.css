@@ -1,0 +1,257 @@
+
+/* ==========================================
+   TEMPLE OF THE BEAST OF FEAST
+========================================== */
+
+.temple-scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  isolation: isolate;
+}
+
+/* Dark cinematic overlay */
+
+.temple-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(12, 8, 20, 0.88) 0%,
+      rgba(12, 8, 20, 0.48) 30%,
+      rgba(12, 8, 20, 0.12) 65%,
+      rgba(12, 8, 20, 0.25) 100%
+    );
+}
+
+/* ==========================================
+   CHARACTER SPRITES
+========================================== */
+
+.temple-character {
+  position: absolute;
+  bottom: 24%;
+  left: 30%;
+
+  height: 58%;
+  max-width: 35%;
+  width: auto;
+
+  object-fit: contain;
+  object-position: bottom center;
+
+  z-index: 3;
+  pointer-events: none;
+
+  filter:
+    drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+
+  animation: templeCharacterEnter 0.45s ease-out;
+}
+
+@keyframes templeCharacterEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   DIALOGUE AREA
+========================================== */
+
+.temple-dialogue-container {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(92%, 1100px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  z-index: 10;
+}
+
+/* ==========================================
+   DIALOGUE CHOICES
+========================================== */
+
+.temple-dialogue-container .dialogue-choices {
+  position: relative;
+  z-index: 12;
+
+  width: 100%;
+  margin-top: 12px;
+
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.temple-dialogue-container .dialogue-choice {
+  min-width: 220px;
+  max-width: 380px;
+}
+
+/* ==========================================
+   ROLL OVERLAY
+========================================== */
+
+.temple-roll-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 20;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(45, 25, 65, 0.35) 0%,
+      rgba(10, 7, 17, 0.78) 100%
+    );
+
+  animation: templeRollAppear 0.35s ease-out;
+}
+
+@keyframes templeRollAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 992px) {
+  .temple-character {
+    left: 27%;
+    bottom: 27%;
+
+    height: 50%;
+    max-width: 40%;
+  }
+
+  .temple-dialogue-container {
+    width: 94%;
+    bottom: 3%;
+  }
+
+  .temple-dialogue-container .dialogue-choices {
+    gap: 10px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .temple-scene {
+    background-position: center center;
+  }
+
+  .temple-character {
+    left: 23%;
+    bottom: 32%;
+
+    height: 42%;
+    max-width: 48%;
+  }
+
+  .temple-dialogue-container {
+    width: 96%;
+    bottom: 2%;
+  }
+
+  .temple-dialogue-container .dialogue-choices {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .temple-dialogue-container .dialogue-choice {
+    width: 100%;
+    max-width: 420px;
+    min-width: unset;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .temple-character {
+    left: 18%;
+    bottom: 34%;
+
+    height: 36%;
+    max-width: 55%;
+  }
+
+  .temple-dialogue-container {
+    width: 98%;
+    bottom: 1%;
+  }
+
+  .temple-dialogue-container .dialogue-choices {
+    gap: 6px;
+  }
+}
+
+/* ==========================================
+   LANDSCAPE MOBILE
+========================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .temple-character {
+    left: 24%;
+    bottom: 25%;
+
+    height: 65%;
+    max-width: 38%;
+  }
+
+  .temple-dialogue-container {
+    width: 88%;
+    bottom: 1%;
+  }
+
+  .temple-dialogue-container .dialogue-choices {
+    flex-direction: row;
+  }
+}

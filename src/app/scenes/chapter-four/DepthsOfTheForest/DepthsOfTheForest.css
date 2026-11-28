@@ -1,0 +1,478 @@
+
+/* ==========================================
+   DEPTHS OF THE FOREST — MAIN SCENE
+========================================== */
+
+.depths-scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #101710;
+  color: #f1e8d3;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+.depths-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: depthsBackgroundReveal 1s ease both;
+  transition: filter 0.8s ease;
+}
+
+/* Atmospheric overlay */
+
+.depths-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 25%,
+      rgba(9, 17, 12, 0.2) 65%,
+      rgba(5, 10, 7, 0.7) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(9, 15, 10, 0.08) 0%,
+      rgba(9, 15, 10, 0.05) 45%,
+      rgba(7, 12, 9, 0.72) 100%
+    );
+}
+
+/* ==========================================
+   CHARACTER SPRITES
+========================================== */
+
+.depths-character {
+  position: absolute;
+  bottom: 0;
+  z-index: 3;
+  height: 78%;
+  max-width: 42%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  animation: depthsCharacterReveal 0.65s ease-out both;
+}
+
+.depths-character img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(
+    0 8px 18px rgba(0, 0, 0, 0.38)
+  );
+}
+
+.depths-character.protagonist {
+  left: 32%;
+  transform: translateX(-50%);
+}
+
+.depths-character.midknight {
+  left: 68%;
+  transform: translateX(-50%);
+}
+
+/* ==========================================
+   MUSIC TOGGLE
+========================================== */
+
+.depths-music-toggle {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  z-index: 15;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(216, 190, 128, 0.65);
+  border-radius: 50%;
+  color: #f1dfb6;
+  background: rgba(16, 28, 19, 0.8);
+  font-size: 23px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.depths-music-toggle:hover {
+  transform: translateY(-2px);
+  background: rgba(49, 72, 43, 0.95);
+  border-color: #e8cc8b;
+  box-shadow: 0 0 18px rgba(220, 184, 112, 0.2);
+}
+
+/* ==========================================
+   DIALOGUE CHOICES
+   Shared DialogueBox styles remain untouched.
+========================================== */
+
+.depths-scene .dialogue-choices {
+  position: absolute;
+  z-index: 12;
+  bottom: 28%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: min(90%, 520px);
+  animation: depthsChoicesReveal 0.45s ease both;
+}
+
+.depths-scene .dialogue-choice {
+  padding: 16px 22px;
+  color: #f1e8d3;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(54, 82, 49, 0.97),
+    rgba(25, 46, 33, 0.97)
+  );
+  border: 1px solid rgba(210, 183, 119, 0.7);
+  border-radius: 9px;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.32),
+    inset 0 0 12px rgba(220, 184, 112, 0.04);
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.depths-scene .dialogue-choice:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(
+    135deg,
+    #526e43,
+    #304c37
+  );
+  border-color: #f0d594;
+  box-shadow:
+    0 9px 24px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(220, 184, 112, 0.12);
+}
+
+/* ==========================================
+   D20 / COIN ROLL OVERLAY
+========================================== */
+
+.depths-roll {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 25, 18, 0.3),
+    rgba(5, 10, 7, 0.76)
+  );
+  backdrop-filter: blur(4px);
+}
+
+/* ==========================================
+   CHAPTER COMPLETION
+========================================== */
+
+.depths-complete {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90%, 640px);
+  padding: 46px 40px;
+  text-align: center;
+  color: #f1e8d3;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 40, 28, 0.97),
+    rgba(20, 24, 24, 0.97)
+  );
+  border: 1px solid rgba(218, 187, 119, 0.8);
+  border-radius: 18px;
+  box-shadow:
+    0 0 45px rgba(0, 0, 0, 0.55),
+    inset 0 0 30px rgba(218, 187, 119, 0.04);
+  backdrop-filter: blur(14px);
+  animation: depthsCompletionReveal 0.8s ease both;
+}
+
+.depths-complete-label {
+  color: #b9c99e;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.depths-complete h1 {
+  margin: 18px 0 22px;
+  color: #e8d39c;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+}
+
+.depths-complete p:not(.depths-complete-label) {
+  color: rgba(241, 232, 211, 0.87);
+  line-height: 1.85;
+  font-size: 1.05rem;
+}
+
+/* Continue button */
+
+.depths-next-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 15px 30px;
+  color: #251f18;
+  background: linear-gradient(
+    135deg,
+    #efd89c,
+    #c6a45e
+  );
+  border: 1px solid #f7e6b6;
+  border-radius: 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.depths-next-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.38);
+}
+
+.depths-next-button span {
+  font-size: 1.3rem;
+  transition: transform 0.25s ease;
+}
+
+.depths-next-button:hover span {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   SCENE TRANSITION
+========================================== */
+
+.depths-scene .scene-transition {
+  z-index: 30;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes depthsBackgroundReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes depthsCharacterReveal {
+  from {
+    opacity: 0;
+    translate: 0 35px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes depthsChoicesReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes depthsCompletionReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE — TABLETS
+========================================== */
+
+@media (max-width: 992px) {
+  .depths-character {
+    height: 70%;
+  }
+
+  .depths-character.protagonist {
+    left: 29%;
+  }
+
+  .depths-character.midknight {
+    left: 71%;
+  }
+
+  .depths-complete {
+    width: 88%;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE — PHONES
+========================================== */
+
+@media (max-width: 768px) {
+  .depths-scene {
+    min-height: 500px;
+  }
+
+  .depths-character {
+    height: 55%;
+    max-width: 65%;
+  }
+
+  .depths-character.protagonist {
+    left: 27%;
+  }
+
+  .depths-character.midknight {
+    left: 73%;
+  }
+
+  .depths-music-toggle {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .depths-scene .dialogue-choices {
+    bottom: 30%;
+    width: 88%;
+    gap: 10px;
+  }
+
+  .depths-scene .dialogue-choice {
+    padding: 13px 16px;
+    font-size: 0.95rem;
+  }
+
+  .depths-complete {
+    width: 90%;
+    padding: 32px 24px;
+  }
+
+  .depths-complete h1 {
+    font-size: 2.2rem;
+  }
+
+  .depths-complete p:not(.depths-complete-label) {
+    font-size: 0.95rem;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE — SMALL PHONES
+========================================== */
+
+@media (max-width: 480px) {
+  .depths-character {
+    height: 48%;
+  }
+
+  .depths-character.protagonist {
+    left: 25%;
+  }
+
+  .depths-character.midknight {
+    left: 75%;
+  }
+
+  .depths-scene .dialogue-choices {
+    bottom: 32%;
+  }
+
+  .depths-complete {
+    padding: 28px 20px;
+  }
+
+  .depths-complete h1 {
+    font-size: 1.9rem;
+  }
+
+  .depths-next-button {
+    width: 100%;
+    padding: 14px 18px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .depths-scene *,
+  .depths-scene *::before,
+  .depths-scene *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

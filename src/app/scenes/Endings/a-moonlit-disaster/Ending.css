@@ -1,0 +1,210 @@
+
+.moonlit-ending {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(111, 49, 164, 0.3),
+      transparent 55%
+    ),
+    linear-gradient(145deg, #100b1d, #21112f 55%, #0c0915);
+  color: #f4e9d1;
+  overflow: hidden;
+}
+
+.moonlit-content {
+  width: 100%;
+  max-width: 850px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: moonlit-appear 1s ease both;
+}
+
+.moonlit-label {
+  margin-bottom: 24px;
+  color: #c6a4ef;
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.moonlit-illustration {
+  width: min(100%, 620px);
+  margin-bottom: 32px;
+  overflow: hidden;
+  border: 2px solid rgba(220, 177, 103, 0.85);
+  border-radius: 12px;
+  box-shadow:
+    0 0 25px rgba(157, 83, 220, 0.22),
+    0 15px 45px rgba(0, 0, 0, 0.55);
+}
+
+.moonlit-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.moonlit-content h1 {
+  margin: 0 0 26px;
+  color: #e7c47e;
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: normal;
+  text-shadow: 0 0 22px rgba(166, 101, 220, 0.35);
+}
+
+.moonlit-content > p:not(.moonlit-label) {
+  max-width: 680px;
+  margin: 0 0 18px;
+  color: #e5d9ed;
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 1.9;
+}
+
+.moonlit-content .moonlit-final-line {
+  margin-top: 14px;
+  color: #e8c77e;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  font-style: italic;
+}
+
+.moonlit-content h2 {
+  margin: 35px 0 28px;
+  color: #d8b6f1;
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: normal;
+  letter-spacing: 0.12em;
+}
+
+.moonlit-achievement {
+  width: min(100%, 430px);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 22px;
+  border: 1px solid rgba(218, 180, 112, 0.65);
+  border-radius: 8px;
+  background: linear-gradient(
+    135deg,
+    rgba(77, 43, 105, 0.7),
+    rgba(32, 21, 48, 0.9)
+  );
+  box-shadow: 0 0 25px rgba(146, 83, 194, 0.12);
+}
+
+.moonlit-achievement span {
+  color: #d6b36e;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.moonlit-achievement strong {
+  color: #f4d99d;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: normal;
+}
+
+.moonlit-achievement p {
+  margin: 0;
+  color: #c8b5d8;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.moonlit-return {
+  margin-top: 32px;
+  padding: 14px 38px;
+  border: 1px solid #d9b56d;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #72509a, #432b61);
+  color: #fff0d2;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.moonlit-return:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #9069b9, #594078);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes moonlit-appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .moonlit-ending {
+    padding: 35px 18px;
+  }
+
+  .moonlit-illustration {
+    width: min(100%, 520px);
+  }
+
+  .moonlit-content h2 {
+    margin-top: 28px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .moonlit-ending {
+    padding: 28px 14px;
+  }
+
+  .moonlit-label {
+    font-size: 0.72rem;
+  }
+
+  .moonlit-content h1 {
+    margin-bottom: 20px;
+  }
+
+  .moonlit-achievement {
+    padding: 18px;
+  }
+
+  .moonlit-return {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moonlit-content {
+    animation: none;
+  }
+
+  .moonlit-return {
+    transition: none;
+  }
+}

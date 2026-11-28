@@ -1,0 +1,172 @@
+
+.dinner-ending {
+  min-height: 100vh;
+  padding: 50px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at top, rgba(151, 69, 39, 0.4), transparent 65%),
+    linear-gradient(145deg, #211018, #42221e 55%, #160d16);
+  color: #f8ecd9;
+}
+
+.dinner-ending-content {
+  width: min(100%, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: dinner-appear 0.9s ease both;
+}
+
+.dinner-ending-card {
+  display: block;
+  width: min(100%, 520px);
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.55);
+}
+
+.dinner-ending-label {
+  margin: 35px 0 8px;
+  color: #e7c19a;
+  font-size: 0.85rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.dinner-ending h1 {
+  margin: 0 0 24px;
+  color: #f1d08c;
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: normal;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+}
+
+.dinner-ending-story {
+  max-width: 650px;
+  padding: 10px 24px;
+  font-family: Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: #f0e0d5;
+}
+
+.dinner-ending-story p {
+  margin: 0 0 20px;
+}
+
+.dinner-ending-story .dinner-ending-quote {
+  color: #f1d08c;
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.dinner-ending-story .dinner-ending-final {
+  margin-top: 28px;
+  color: #f1d08c;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.dinner-ending-the-end {
+  margin: 22px 0 30px;
+  color: #e7c47f;
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.dinner-ending-achievement {
+  width: min(100%, 460px);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border: 1px solid rgba(220, 178, 111, 0.55);
+  border-radius: 10px;
+  background: rgba(64, 35, 31, 0.78);
+  text-align: left;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.dinner-achievement-icon {
+  font-size: 2.4rem;
+}
+
+.dinner-ending-achievement h3 {
+  margin: 0 0 5px;
+  color: #e9c780;
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+.dinner-ending-achievement p {
+  margin: 0 0 4px;
+  color: #fff0d5;
+  font-weight: bold;
+}
+
+.dinner-ending-achievement span:last-child {
+  color: #d6c0b4;
+  font-size: 0.9rem;
+}
+
+.dinner-ending-home {
+  margin-top: 35px;
+  padding: 14px 38px;
+  border: 1px solid #e4c17c;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #87513c, #4d2b2b);
+  color: #fff0d5;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dinner-ending-home:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes dinner-appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .dinner-ending {
+    padding: 30px 14px;
+  }
+
+  .dinner-ending-story {
+    padding: 10px 8px;
+    font-size: 1rem;
+  }
+
+  .dinner-ending-achievement {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dinner-ending-content {
+    animation: none;
+  }
+
+  .dinner-ending-home {
+    transition: none;
+  }
+}

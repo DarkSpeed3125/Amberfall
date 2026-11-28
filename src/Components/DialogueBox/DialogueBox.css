@@ -1,0 +1,197 @@
+
+/* Main container */
+
+.dialogue-container {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 96%;
+  max-width: 1200px;
+
+  z-index: 10;
+
+  font-family: Georgia, serif;
+}
+
+/* Main dialogue panel */
+
+.dialogue-box {
+  position: relative;
+
+  min-height: 190px;
+  padding: 35px 25px 55px;
+
+  background:
+    linear-gradient(
+      rgba(20, 17, 16, 0.96),
+      rgba(12, 10, 10, 0.98)
+    );
+
+  border: 5px solid #79502f;
+  border-radius: 12px;
+
+  box-shadow:
+    inset 0 0 0 2px #38271d,
+    inset 0 0 20px rgba(0, 0, 0, 0.7),
+    0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Speaker nameplate */
+
+.dialogue-nameplate {
+  position: relative;
+  z-index: 2;
+
+  display: inline-block;
+
+  min-width: 180px;
+  max-width: 80%;
+
+  margin-left: 20px;
+  margin-bottom: -15px;
+
+  padding: 9px 20px;
+
+  background: linear-gradient(
+    135deg,
+    #39271d,
+    #1c1715
+  );
+
+  border: 3px solid #a47748;
+  border-radius: 8px;
+
+  color: #f5e6ce;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Dialogue text */
+
+.dialogue-text {
+  color: #f4eee6;
+
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.5;
+
+  white-space: pre-wrap;
+}
+
+/* Dialogue controls */
+
+.dialogue-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+
+  left: 12px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Log button */
+
+.dialogue-log {
+  padding: 8px 12px;
+
+  background: transparent;
+  border: none;
+
+  color: #c9ad83;
+  font-family: Georgia, serif;
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.dialogue-log:hover {
+  color: #ffffff;
+}
+
+/* Next button */
+
+.dialogue-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 12px;
+
+  background: transparent;
+  border: none;
+
+  color: #e6d5b8;
+
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.dialogue-next:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.next-arrow {
+  color: #d5aa55;
+  font-size: 22px;
+}
+
+/* Keyboard focus */
+
+.dialogue-next:focus-visible,
+.dialogue-log:focus-visible {
+  outline: 2px solid #f1d18a;
+  outline-offset: 3px;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+
+  .dialogue-container {
+    width: 98%;
+    bottom: 2%;
+  }
+
+  .dialogue-box {
+    min-height: 155px;
+    padding: 28px 15px 48px;
+
+    border-width: 4px;
+  }
+
+  .dialogue-nameplate {
+    min-width: 130px;
+
+    font-size: 15px;
+    padding: 7px 14px;
+  }
+
+  .dialogue-text {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .dialogue-next {
+    font-size: 15px;
+  }
+
+  .dialogue-log {
+    font-size: 14px;
+  }
+}

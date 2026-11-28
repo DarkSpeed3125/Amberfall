@@ -1,0 +1,130 @@
+
+.ending-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 24px;
+  color: #eee0d0;
+  background:
+    radial-gradient(ellipse at center, rgba(103, 40, 151, 0.25), transparent 60%),
+    linear-gradient(145deg, #100a19, #28152f, #100a19);
+}
+
+.ending-content {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
+}
+
+.ending-label {
+  color: #b98ae8;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.ending-content h1 {
+  margin: 35px 0;
+  color: #d6b2f3;
+  font-size: clamp(34px, 5vw, 54px);
+  text-shadow: 0 0 25px rgba(163, 91, 220, 0.3);
+}
+
+.ending-content > p {
+  margin: 24px auto;
+  max-width: 720px;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.ending-content h2 {
+  margin: 42px 0;
+  color: #c59ae9;
+  font-size: 26px;
+  font-style: italic;
+}
+
+.cursed-card {
+  width: min(280px, 75%);
+  aspect-ratio: 2 / 3;
+  margin: 40px auto;
+  padding: 12px;
+  border: 2px solid #a66bd4;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #29153e, #10091b);
+  box-shadow:
+    0 0 25px rgba(158, 79, 220, 0.35),
+    inset 0 0 25px rgba(158, 79, 220, 0.12);
+}
+
+.cursed-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.ending-achievement {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(350px, 90%);
+  margin: 40px auto;
+  padding: 24px;
+  border: 1px solid #9860bd;
+  background: rgba(27, 14, 39, 0.7);
+}
+
+.ending-achievement span {
+  color: #bd8ce4;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ending-achievement strong {
+  font-size: 20px;
+  color: #ead8f8;
+}
+
+.return-home {
+  padding: 14px 38px;
+  border: 1px solid #a66bd4;
+  background: #351b49;
+  color: #f1ddff;
+  font-family: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.return-home:hover {
+  background: #63358a;
+  box-shadow: 0 0 20px rgba(166, 107, 212, 0.35);
+}
+
+@media (max-width: 600px) {
+  .ending-screen {
+    padding: 45px 18px;
+  }
+
+  .ending-content > p {
+    font-size: 14px;
+  }
+}
+
+.ending-illustration {
+  width: 100%;
+  max-width: 650px;
+  margin: 2rem auto;
+  display: flex;
+  justify-content: center;
+}
+
+.ending-illustration img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+}
