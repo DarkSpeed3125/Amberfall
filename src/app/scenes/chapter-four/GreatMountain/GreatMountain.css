@@ -1,9 +1,9 @@
 
 /* ==========================================
-   TEMPLE — MAIN SCENE
+   GREAT MOUNTAIN — MAIN SCENE
 ========================================== */
 
-.temple-scene {
+.great-mountain-scene {
   position: relative;
   width: 100%;
   height: 100vh;
@@ -11,36 +11,40 @@
   min-height: 600px;
   overflow: hidden;
   isolation: isolate;
-  background-color: #171020;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: #101b2b;
   color: #f5ead7;
 }
 
 /* ==========================================
-   CINEMATIC VIGNETTE
+   BACKGROUND
 ========================================== */
 
-.temple-scene::before {
-  content: "";
+.great-mountain-background {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  pointer-events: none;
+  z-index: -3;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
+.great-mountain-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
   background:
     linear-gradient(
       to bottom,
-      rgba(18, 10, 25, 0.18) 0%,
+      rgba(10, 19, 35, 0.2) 0%,
       transparent 35%,
-      rgba(15, 9, 24, 0.18) 60%,
-      rgba(8, 5, 14, 0.86) 100%
+      rgba(12, 18, 30, 0.2) 60%,
+      rgba(8, 12, 22, 0.82) 100%
     ),
     radial-gradient(
       ellipse at center,
       transparent 35%,
-      rgba(10, 5, 18, 0.42) 100%
+      rgba(8, 13, 25, 0.45) 100%
     );
 }
 
@@ -48,26 +52,21 @@
    CHARACTER SPRITES
 ========================================== */
 
-.temple-character {
+.great-mountain-character {
   position: absolute;
   bottom: 0;
-
   width: auto;
   object-fit: contain;
   object-position: bottom;
-
   pointer-events: none;
   z-index: 2;
-
-  filter:
-    drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
-
-  animation: temple-character-enter 0.65s ease-out both;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  animation: mountain-character-enter 0.65s ease-out both;
 }
 
 /* Protagonist */
 
-.temple-character.protagonist {
+.great-mountain-character.protagonist {
   left: 30%;
   height: 78%;
   max-width: 48%;
@@ -76,34 +75,26 @@
 
 /* Human Midknight */
 
-.temple-character.midknight {
+.great-mountain-character.midknight {
   left: 70%;
   height: 78%;
   max-width: 48%;
   transform: translateX(-50%);
 }
 
-/* Turkey Protagonist */
+/* Cat Midknight */
 
-.temple-character.turkey {
-  left: 50%;
-  bottom: 20%;
-  height: 48%;
-  max-width: 55%;
-
+.great-mountain-character.cat-midknight {
+  left: 70%;
+  height: 34%;
+  max-width: 25%;
   transform: translateX(-50%);
-  z-index: 5;
-
-  object-fit: contain;
-
   filter:
-    drop-shadow(0 6px 16px rgba(0, 0, 0, 0.65))
-    drop-shadow(0 0 18px rgba(220, 145, 70, 0.25));
-
-  animation: turkey-enter 0.8s ease-out both;
+    drop-shadow(0 5px 12px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 12px rgba(153, 85, 255, 0.2));
 }
 
-@keyframes temple-character-enter {
+@keyframes mountain-character-enter {
   from {
     opacity: 0;
     translate: 0 18px;
@@ -115,93 +106,149 @@
   }
 }
 
-@keyframes turkey-enter {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 25px) scale(0.85);
-  }
-
-  65% {
-    opacity: 1;
-    transform: translate(-50%, -5px) scale(1.04);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1);
-  }
-}
-
 /* ==========================================
-   DIALOGUE CONTAINER
+   MUSIC TOGGLE
 ========================================== */
 
-.temple-dialogue-container {
+.great-mountain-music-toggle {
   position: absolute;
-  left: 50%;
-  bottom: 3%;
-  transform: translateX(-50%);
-
-  width: min(92%, 1100px);
-
+  top: 24px;
+  right: 26px;
+  z-index: 15;
+  width: 46px;
+  height: 46px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-
-  z-index: 10;
-}
-
-/* ==========================================
-   DIALOGUE CHOICES
-========================================== */
-
-.temple-dialogue-container .dialogue-choices {
-  position: relative;
-  z-index: 12;
-
-  width: 100%;
-  margin-top: 14px;
-
-  display: flex;
   justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
+  border: 1px solid rgba(218, 190, 133, 0.75);
+  border-radius: 50%;
+  background: rgba(17, 30, 48, 0.82);
+  color: #f0d49b;
+  font-size: 1.3rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.temple-dialogue-container .dialogue-choice {
-  min-width: 220px;
-  max-width: 380px;
+.great-mountain-music-toggle:hover {
+  background: rgba(60, 78, 112, 0.95);
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(147, 176, 231, 0.3);
 }
 
 /* ==========================================
-   ROLL OVERLAY
+   COIN FLIP OVERLAY
 ========================================== */
 
-.temple-roll-overlay {
+.great-mountain-roll {
   position: absolute;
   inset: 0;
   z-index: 10;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 24px;
-
-  background: rgba(8, 8, 18, 0.78);
+  background: rgba(8, 14, 26, 0.78);
   backdrop-filter: blur(8px);
-
-  animation: temple-roll-appear 0.4s ease both;
 }
 
-@keyframes temple-roll-appear {
+/* ==========================================
+   CHAPTER COMPLETION
+========================================== */
+
+.great-mountain-complete {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(46, 74, 108, 0.94) 0%,
+      rgba(17, 27, 44, 0.98) 72%
+    );
+  animation: mountain-complete-appear 0.9s ease both;
+}
+
+.great-mountain-complete > p:first-child {
+  margin-bottom: 12px;
+  color: #b9cce5;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.great-mountain-complete h1 {
+  margin: 0 0 20px;
+  color: #e9ca8c;
+  font-family: Georgia, serif;
+  font-size: clamp(2.3rem, 6vw, 3.8rem);
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+}
+
+.great-mountain-complete > p {
+  max-width: 620px;
+  margin: 8px 0;
+  color: #e1e9f2;
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.8;
+}
+
+.great-mountain-next-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 32px;
+  padding: 14px 36px;
+  border: 1px solid #dfbd78;
+  border-radius: 5px;
+  background: linear-gradient(
+    135deg,
+    #536f96,
+    #293e60
+  );
+  color: #fff0d1;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.great-mountain-next-button:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(
+    135deg,
+    #718db4,
+    #3c567d
+  );
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes mountain-complete-appear {
   from {
     opacity: 0;
+    transform: scale(0.98);
   }
 
   to {
     opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -210,33 +257,23 @@
 ========================================== */
 
 @media (max-width: 992px) {
-  .temple-character.protagonist,
-  .temple-character.midknight {
+  .great-mountain-character.protagonist,
+  .great-mountain-character.midknight {
     height: 70%;
   }
 
-  .temple-character.protagonist {
+  .great-mountain-character.protagonist {
     left: 27%;
   }
 
-  .temple-character.midknight {
+  .great-mountain-character.midknight {
     left: 73%;
   }
 
-  .temple-character.turkey {
-    left: 50%;
-    bottom: 21%;
-    height: 43%;
-    max-width: 62%;
-  }
-
-  .temple-dialogue-container {
-    width: 94%;
-    bottom: 3%;
-  }
-
-  .temple-dialogue-container .dialogue-choices {
-    gap: 10px;
+  .great-mountain-character.cat-midknight {
+    left: 73%;
+    height: 30%;
+    max-width: 28%;
   }
 }
 
@@ -245,105 +282,66 @@
 ========================================== */
 
 @media (max-width: 768px) {
-  .temple-scene {
+  .great-mountain-background {
     background-position: center;
   }
 
-  .temple-character.protagonist,
-  .temple-character.midknight {
+  .great-mountain-character.protagonist,
+  .great-mountain-character.midknight {
     height: 55%;
   }
 
-  .temple-character.protagonist {
+  .great-mountain-character.protagonist {
     left: 23%;
     max-width: 58%;
   }
 
-  .temple-character.midknight {
+  .great-mountain-character.midknight {
     left: 77%;
     max-width: 58%;
   }
 
-  .temple-character.turkey {
-    left: 50%;
-    bottom: 25%;
-    height: 37%;
-    max-width: 75%;
+  .great-mountain-character.cat-midknight {
+    left: 77%;
+    height: 25%;
+    max-width: 32%;
   }
 
-  .temple-dialogue-container {
-    width: 96%;
-    bottom: 2%;
+  .great-mountain-music-toggle {
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
   }
 
-  .temple-dialogue-container .dialogue-choices {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
+  .great-mountain-complete {
+    padding: 24px 18px;
   }
 
-  .temple-dialogue-container .dialogue-choice {
-    width: 100%;
-    max-width: 420px;
-    min-width: unset;
+  .great-mountain-next-button {
+    padding: 12px 26px;
+    font-size: 0.95rem;
   }
 }
 
-/* ==========================================
-   SMALL MOBILE
-========================================== */
-
 @media (max-width: 480px) {
-  .temple-character.protagonist,
-  .temple-character.midknight {
+  .great-mountain-character.protagonist,
+  .great-mountain-character.midknight {
     height: 48%;
   }
 
-  .temple-character.protagonist {
+  .great-mountain-character.protagonist {
     left: 20%;
   }
 
-  .temple-character.midknight {
+  .great-mountain-character.midknight {
     left: 80%;
   }
 
-  .temple-character.turkey {
-    left: 50%;
-    bottom: 27%;
-    height: 32%;
-    max-width: 85%;
-  }
-
-  .temple-dialogue-container {
-    width: 98%;
-    bottom: 1%;
-  }
-}
-
-/* ==========================================
-   LANDSCAPE MOBILE
-========================================== */
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .temple-character.protagonist,
-  .temple-character.midknight {
-    height: 65%;
-  }
-
-  .temple-character.turkey {
-    bottom: 18%;
-    height: 55%;
-    max-width: 45%;
-  }
-
-  .temple-dialogue-container {
-    width: 88%;
-    bottom: 1%;
-  }
-
-  .temple-dialogue-container .dialogue-choices {
-    flex-direction: row;
+  .great-mountain-character.cat-midknight {
+    left: 80%;
+    height: 22%;
+    max-width: 35%;
   }
 }
 
@@ -352,8 +350,13 @@
 ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .temple-character,
-  .temple-roll-overlay {
+  .great-mountain-character,
+  .great-mountain-complete {
     animation: none;
+  }
+
+  .great-mountain-music-toggle,
+  .great-mountain-next-button {
+    transition: none;
   }
 }
